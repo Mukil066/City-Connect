@@ -1,20 +1,52 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# CityConnect
 
-# Run and deploy your AI Studio app
+An offline-first transport tracker for cities with unreliable internet.
 
-This contains everything you need to run your app locally.
+**Live demo:** _add your hosted link here_
 
-View your app in AI Studio: https://ai.studio/apps/drive/1-NG9Fu5ER1QZxHwROoqxoKtGyPglzBhM
+## Features
 
-## Run Locally
+**Passengers**
+- Route finder (from → to)
+- Live vehicle tracking on a map
+- Offline ticketing with QR / ticket details
+- Crowdsourced reports (queued offline, auto-synced when back online)
+- AI travel assistant
+- Profile, saved home/work addresses, dark mode
 
-**Prerequisites:**  Node.js
+**Transport authorities**
+- Dashboard with charts
+- Live fleet map, vehicle list and details
+- Passenger report monitoring and chat
+- Settings
 
+## Tech stack
+React 19 · TypeScript · Vite · Tailwind CSS · Leaflet · Recharts · Supabase (auth, database, realtime) · Groq (AI) · Capacitor (Android)
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Screenshots
+_Add 3–5 screenshots here (passenger home, live tracking, ticket, authority dashboard)._
+
+## Run locally
+```bash
+git clone https://github.com/Mukil066/City-Connect.git
+cd City-Connect
+npm install
+cp .env.example .env.local   # then fill in your own keys
+npm run dev
+```
+
+## Build & deploy (web)
+```bash
+npm run build   # output in dist/
+```
+Deploy the repo on Vercel or Netlify (build command `npm run build`, output folder `dist`) and add the environment variables from `.env.example` in the host's settings.
+
+## Build the Android app
+```bash
+npm run build
+npx cap sync android
+npx cap open android   # build the APK / AAB in Android Studio
+```
+
+## License
+Add a LICENSE file (e.g. MIT).
